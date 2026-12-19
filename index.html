@@ -9,9 +9,9 @@
 /* VOICE: playful tech demo, Quest-like calm glass
    IDEA: a mixed-reality headset home screen living in your room
    PICTURE: floating glass screens + real 3D objects over the live camera, ghost hands
-   COLOUR and TYPE: near-black glass, white ink, cyan #5ee0ff accent; system UI font
+   COLOUR and TYPE: near-black glass, white ink, cyan #8ab4ff accent; system UI font
    LAYOUT: full-bleed camera, 3D panels, small HUD chip + menu sheet + tool bars */
-:root{--acc:#5ee0ff;--glass:rgba(18,20,28,.78);--ink:#f4f7ff}
+:root{--acc:#8ab4ff;--glass:rgba(18,20,28,.78);--ink:#f4f7ff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 #cam,#env,#gl,#fx,#hands{position:fixed;inset:0;width:100%;height:100%}
@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 -
 #world{position:fixed;inset:0;z-index:2}
 #world>div{pointer-events:none}
 .panel{pointer-events:auto;touch-action:none;background:var(--glass);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:14px;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45);outline:3px solid transparent;outline-offset:4px;transition:outline-color .15s}
-.panel.aim{outline-color:rgba(94,224,255,.45)}
+.panel.aim{outline-color:rgba(138,180,255,.45)}
 .panel.held{outline-color:var(--acc)}
 .panel[hidden]{display:none}
 .scr{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 -
 .held .grab::after{background:var(--acc)}
 .bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 button{font:600 18px/1 inherit;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;min-height:54px;padding:0 20px;cursor:pointer;transition:transform .12s,background .12s}
-button.hover{background:rgba(94,224,255,.25);border-color:var(--acc)}
+button.hover{background:rgba(138,180,255,.25);border-color:var(--acc)}
 button.flash{transform:scale(.92);background:var(--acc);color:#001018}
 .wbar,.wlinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .wbar{margin-bottom:10px}.wlinks{margin-top:10px}
@@ -106,6 +106,43 @@ button.sel{border-color:var(--acc);color:var(--acc)}
 .ytres img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;pointer-events:none}
 .ytres span{display:block;padding:8px 10px;font-size:15px;font-weight:600;line-height:1.25;height:3.9em;overflow:hidden;pointer-events:none}
 .ytmsg{margin:10px 6px 0}
+/* v3 design: ruhig, modern, schlicht */
+:root{--acc:#8ab4ff;--glass:rgba(22,24,29,.84);--ink:#f2f4f8;--line:rgba(255,255,255,.10);--muted:#a3abba}
+.panel{border-radius:22px;padding:16px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.panel.aim{outline-color:rgba(138,180,255,.35)}
+.scr{border-radius:14px}
+.grab::after{width:110px;height:6px;background:rgba(255,255,255,.25)}
+button{font:500 17px/1 inherit;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:14px;min-height:50px;padding:0 18px}
+button.hover{background:rgba(138,180,255,.16);border-color:rgba(138,180,255,.55)}
+button.flash{background:var(--acc);color:#0b1220}
+button.sel{border-color:rgba(138,180,255,.6);color:var(--acc)}
+.btn{font:500 17px/1 inherit;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);min-height:50px}
+.info h2{font-weight:600;font-size:22px}
+.info p{color:#c9cfdb}
+#chip{background:rgba(15,17,21,.62);border:1px solid var(--line);font-weight:500}
+#chip i{width:8px;height:8px;background:#ff6b6b}
+#chip i.ok{background:#5be49b}
+#ver{color:var(--muted);background:rgba(15,17,21,.62);border:1px solid var(--line);font-weight:600}
+#menuBtn,.hudb{background:rgba(15,17,21,.72);border:1px solid var(--line);border-radius:18px;font-weight:600}
+#menu{background:rgba(15,17,21,.94);border:1px solid var(--line);border-radius:22px;gap:8px;padding:18px}
+#menu h3{font-size:13px;color:var(--muted);font-weight:600;margin:10px 2px 0;letter-spacing:.01em}
+#url,#wurl,.ytq{border-radius:12px;border-color:var(--line);background:rgba(255,255,255,.05)}
+.app{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(22,24,29,.92)!important;border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:24px}
+.app.hover{transform:scale(1.14);border-color:var(--acc)}
+.app.hover span{background:rgba(15,17,21,.85);border-radius:8px}
+.tbar,#toast{background:rgba(15,17,21,.88);border:1px solid var(--line)}
+.key{border-radius:12px}
+.kgo{background:var(--acc);color:#0b1220;border-color:transparent}
+.kout{border-radius:12px;background:rgba(0,0,0,.35)}
+.ytres button{border:1px solid var(--line)}
+.ytres span{font-weight:500}
+.pctl button{width:64px;min-height:64px;font-size:30px;border-radius:16px;background:rgba(15,17,21,.85)}
+#start{background:#0b0d10}
+#start .card{max-width:400px}
+#start h1{font-size:42px;font-weight:700;letter-spacing:-.02em}
+#start p,#start ul{color:#b5bcc9}
+#go{border-radius:14px;background:var(--ink);color:#0b0d10;font-weight:600}
+#st{color:var(--acc)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -119,9 +156,9 @@ button.sel{border-color:var(--acc);color:var(--acc)}
 
 <div id="hud">
   <div id="chip"><i id="dot"></i><span id="chipT">Startet…</span></div>
-  <div id="ver">v2</div>
+  <div id="ver">v3</div>
   <div class="tbar" id="drawBar" hidden>
-    <button class="sw sel" data-act="col" data-c="#5ee0ff" style="background:#5ee0ff"></button>
+    <button class="sw sel" data-act="col" data-c="#8ab4ff" style="background:#8ab4ff"></button>
     <button class="sw" data-act="col" data-c="#ff4f9a" style="background:#ff4f9a"></button>
     <button class="sw" data-act="col" data-c="#ffd23f" style="background:#ffd23f"></button>
     <button class="sw" data-act="col" data-c="#7dff6a" style="background:#7dff6a"></button>
@@ -137,21 +174,18 @@ button.sel{border-color:var(--acc);color:var(--acc)}
     <h3>YouTube</h3>
     <div class="row"><input id="url" placeholder="Video suchen oder Link einfügen" autocomplete="off" autocapitalize="off"><button data-act="load">Los</button></div>
     <h3>Spielen</h3>
-    <div class="row"><button data-act="draw">In die Luft malen</button><button data-act="game">Ballon-Spiel</button><button data-act="obj">3D-Objekt</button><button data-act="stHere">Aktien</button></div>
+    <div class="row"><button data-act="draw">In die Luft malen</button><button data-act="game">Ballon-Spiel</button><button data-act="obj">3D-Objekt</button></div>
     <h3>Umgebung</h3>
     <div class="row"><button data-act="room" id="bRoom" class="sel">Mein Zimmer</button><button data-act="space" id="bSpace">Weltall</button></div>
-    <h3>PS5 übertragen</h3>
-    <div class="row"><input id="castCode" placeholder="4-stelliger Code vom Mac" inputmode="numeric" maxlength="4" autocomplete="off"><button data-act="castGo">Verbinden</button></div>
     <h3>Browser</h3>
     <div class="row"><input id="wurl" placeholder="Webseite oder Suche" inputmode="url" autocomplete="off" autocapitalize="off"><button data-act="wOpenUrl">Öffnen</button></div>
     <h3>Fenster</h3>
-    <div class="row"><button data-act="recenter">Alles zu mir holen</button><button data-act="wx" id="bWx">Wetter ausblenden</button><button data-act="clearObj">3D-Objekte entfernen</button><button data-act="skel">Hände ausblenden</button><button data-act="swapLR">Links/rechts tauschen</button><button data-act="resetLayout">Anordnung zurücksetzen</button><button data-act="beep">Tontest</button></div>
+    <div class="row"><button data-act="recenter">Alles zu mir holen</button><button data-act="wx" id="bWx">Wetter ausblenden</button><button data-act="clearObj">3D-Objekte entfernen</button><button data-act="skel">Hände ausblenden</button><button data-act="resetLayout">Anordnung zurücksetzen</button><button data-act="beep">Tontest</button></div>
     <h3>Zeichnungen</h3>
     <div class="row"><button data-act="clearDraw">Zeichnungen löschen</button><button data-act="keepDraw" id="bKeep">Zeichnungen behalten: Aus</button></div>
-    <h3>YouTube-Suche einrichten (einmalig)</h3>
-    <div class="row"><input id="ytkey" type="password" placeholder="YouTube-API-Schlüssel einfügen" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-act="ytKeySave">Speichern</button></div>
-    <p class="sub" style="margin:0 4px">Kostenlos bei console.cloud.google.com: Projekt anlegen → „YouTube Data API v3“ aktivieren → Anmeldedaten → API-Schlüssel erstellen. Der Schlüssel bleibt nur auf diesem Handy.</p>
     <div class="row"><button data-act="close">Menü schließen</button></div>
+    <input id="castCode" hidden>
+    <input id="ytkey" hidden>
   </div>
   <button id="menuBtn" data-act="menu">Menü</button>
   <button id="shotBtn" class="hudb" data-act="snap" style="left:14px">📸</button>
@@ -246,17 +280,17 @@ const info = makePanel(`
   <p><b>Beide Hände pinchen</b> und auseinanderziehen = Größe ändern</p>
   <p><b>Offene Hand ruhig halten</b> = App-Menü</p>`, 400, 'info');
 const web = makePanel(`
-  <div class="wbar"><button data-act="wBack">Back</button><button data-act="wReload">Reload</button>
-    <a class="btn wOpen" target="_blank" rel="noopener">Open in Safari</a><button data-act="flat" data-p="web">👆 Touch</button><button data-act="wClose">Close</button></div>
-  <div class="wbox"><iframe class="wf" referrerpolicy="no-referrer"></iframe><div class="wtip">Blank page? That site blocks being opened inside other apps. Tap "Open in Safari".</div></div>
-  <div class="wlinks">${[['Wikipedia','https://en.m.wikipedia.org/wiki/Virtual_reality'],['Maps','https://maps.google.com/maps?q=Coimbatore&output=embed'],['OpenStreetMap','https://www.openstreetmap.org/export/embed.html?bbox=76.90,10.98,77.02,11.06&layer=mapnik'],['Hacker News','https://news.ycombinator.com/'],['Example','https://example.com/']]
+  <div class="wbar"><button data-act="wBack">Zurück</button><button data-act="wReload">Neu laden</button>
+    <a class="btn wOpen" target="_blank" rel="noopener">In Safari öffnen</a><button data-act="flat" data-p="web">👆 Tippen</button><button data-act="wClose">Schließen</button></div>
+  <div class="wbox"><iframe class="wf" referrerpolicy="no-referrer"></iframe><div class="wtip">Leere Seite? Diese Seite lässt sich nicht einbetten. Tippe auf „In Safari öffnen“.</div></div>
+  <div class="wlinks">${[['Wikipedia','https://de.m.wikipedia.org/wiki/Wikipedia:Hauptseite'],['Karte','https://www.openstreetmap.org/export/embed.html?bbox=5.8,47.2,15.1,55.1&layer=mapnik'],['Virtuelle Realität','https://de.m.wikipedia.org/wiki/Virtuelle_Realit%C3%A4t']]
     .map(([n, u]) => `<button data-act="wGo" data-u="${u}">${n}</button>`).join('')}</div>`, 720, 'webp', 1300);
 web.element.hidden = true;
 const KROWS = ['1234567890', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
 const kb = makePanel(`<div class="kout"><span class="ktext"></span><i class="kcar"></i></div>
   ${KROWS.map(r => `<div class="krow">${[...r].map(c => `<button class="key" data-act="key" data-k="${c}">${c}</button>`).join('')}</div>`).join('')}
-  <div class="krow"><button class="key" data-act="key" data-k=".">.</button><button class="key" data-act="key" data-k="/">/</button><button class="key wide" data-act="key" data-k=" ">space</button><button class="key" data-act="key" data-k="-">-</button><button class="key" data-act="bksp">⌫</button></div>
-  <div class="krow"><button data-act="kClear">Clear</button><button data-act="kGo" class="kgo">Search / Go</button><button data-act="kYTs">YouTube-Suche</button><button data-act="kStock">Stock chart</button><button data-act="kClose">Close</button></div>`, 760, 'kbp', 1350);
+  <div class="krow"><button class="key" data-act="key" data-k=".">.</button><button class="key" data-act="key" data-k="/">/</button><button class="key wide" data-act="key" data-k=" ">Leerzeichen</button><button class="key" data-act="key" data-k="-">-</button><button class="key" data-act="bksp">⌫</button></div>
+  <div class="krow"><button data-act="kClear">Löschen</button><button data-act="kGo" class="kgo">Suchen / Öffnen</button><button data-act="kYTs">YouTube-Suche</button><button data-act="kClose">Schließen</button></div>`, 760, 'kbp', 1350);
 kb.element.hidden = true;
 const ytl = makePanel(`
   <div class="wbar"><b style="font-size:22px;align-self:center;margin-right:auto;padding-left:6px">▶ YouTube</b><button data-act="kb">⌨ Tastatur</button><button data-act="ytlClose">Schließen</button></div>
@@ -359,9 +393,9 @@ const kShow = () => { q(kb, '.ktext').textContent = kText; };
 function front(o, yOff = 0, yaw = 0){ o.element.hidden = false; toggleMenu(false); const d = fwd().applyAxisAngle(UP, yaw); d.y += yOff; place(o, d.normalize(), o.userData.dist); }
 const webHist = [];
 function openWeb(u, push = true){
-  if (!/^https?:\/\//i.test(u)) u = /\.[a-z]{2,}(\/|$)/i.test(u) && !/\s/.test(u) ? 'https://' + u : 'https://en.m.wikipedia.org/w/index.php?search=' + encodeURIComponent(u);
+  if (!/^https?:\/\//i.test(u)) u = /\.[a-z]{2,}(\/|$)/i.test(u) && !/\s/.test(u) ? 'https://' + u : 'https://de.m.wikipedia.org/w/index.php?search=' + encodeURIComponent(u);
   if (push) webHist.push(u);
-  q(web, '.wf').src = u; q(web, '.wOpen').href = u; toast('Loading… if it stays blank, tap Open in Safari');
+  q(web, '.wf').src = u; q(web, '.wOpen').href = u; toast('Lädt… bleibt es leer, tippe „In Safari öffnen“');
   if (web.element.hidden) front(web);
 }
 const clock = makePanel(`<div class="clk"><b class="t">--:--</b><span class="d"></span></div>`, 330, 'clockp');
@@ -390,7 +424,7 @@ function resizeP(o, k){ o.userData.dist = THREE.MathUtils.clamp(o.userData.dist 
 const WMO = c => c === 0 ? ['☀️', 'Clear'] : c <= 2 ? ['⛅', 'Partly cloudy'] : c === 3 ? ['☁️', 'Cloudy'] : c <= 48 ? ['🌫️', 'Fog'] :
   c <= 57 ? ['🌦️', 'Drizzle'] : c <= 67 ? ['🌧️', 'Rain'] : c <= 77 ? ['❄️', 'Snow'] : c <= 82 ? ['🌦️', 'Showers'] : ['⛈️', 'Thunderstorm'];
 async function loadWeather(){
-  let lat = 11.0168, lon = 76.9558, name = 'Coimbatore';
+  let lat = 52.52, lon = 13.405, name = 'Berlin';
   try {
     const p = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, {timeout: 8000, maximumAge: 600000}));
     lat = p.coords.latitude; lon = p.coords.longitude; name = '';
@@ -408,7 +442,7 @@ async function loadWeather(){
     }).join('');
     if (!name){
       try {
-        const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)).json();
+        const g = await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=de`)).json();
         name = g.city || g.locality || g.principalSubdivision || 'Your location';
       } catch { name = 'Your location'; }
     }
@@ -431,7 +465,7 @@ function loadYT(id, list){
 }
 /* YouTube search + history (v2) */
 const YTK = 'skv-ytkey', YTH = 'skv-ythist';
-let ytKey = ''; try { ytKey = localStorage.getItem(YTK) || ''; } catch {}
+let ytKey = 'AIzaSyBpHXS6o6wPqyE97e8iOJnkHiqbeZZV5Zc'; try { ytKey = localStorage.getItem(YTK) || ytKey; } catch {}
 function ytHist(){ try { const h = JSON.parse(localStorage.getItem(YTH) || '[]'); return Array.isArray(h) ? h.filter(x => x && /^[\w-]{11}$/.test(x.id)) : []; } catch { return []; } }
 function ytRemember(id, t){ let h = ytHist().filter(x => x.id !== id); h.unshift({id, t: String(t || '').slice(0, 120)}); try { localStorage.setItem(YTH, JSON.stringify(h.slice(0, 12))); } catch {} }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -447,12 +481,12 @@ async function ytFind(term){
   const id = parseId(term), list = parseList(term);
   if (id || list) return ytPlay(id, '', list);
   front(ytl); q(ytl, '.ytq').value = term;
-  if (!ytKey) return ytShow(ytHist(), 'Für die Suche brauchst du einen kostenlosen Schlüssel: Menü → „YouTube-Suche einrichten“. Bis dahin: Link einfügen oder aus dem Verlauf wählen.');
+  if (!ytKey) return ytShow(ytHist(), 'Suche gerade nicht verfügbar. Link einfügen oder aus dem Verlauf wählen.');
   q(ytl, '.ytmsg').textContent = 'Suche…';
   try {
     const r = await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&q=' + encodeURIComponent(term) + '&key=' + encodeURIComponent(ytKey));
     const d = await r.json();
-    if (d.error) return ytShow(ytHist(), 'YouTube meldet einen Fehler: ' + (d.error.message || 'unbekannt') + ' Prüfe den Schlüssel im Menü.');
+    if (d.error) return ytShow(ytHist(), 'YouTube meldet einen Fehler: ' + (d.error.message || 'unbekannt'));
     const items = (d.items || []).map(x => ({id: x.id && x.id.videoId, t: unEnt(x.snippet && x.snippet.title)})).filter(v => v.id && /^[\w-]{11}$/.test(v.id));
     ytShow(items, items.length ? '' : 'Nichts gefunden');
   } catch { ytShow(ytHist(), 'Suche gerade nicht möglich. Bitte Internet prüfen.'); }
@@ -476,7 +510,7 @@ function parseId(s){
 /* ---------- space world ---------- */
 let world = 'room', showSkel = true;
 const stars = Array.from({length: 1400}, () => ({v: new THREE.Vector3().randomDirection().multiplyScalar(8000), s: Math.random() * 1.6 + .3, a: Math.random() * .7 + .3}));
-const nebulas = [[0.6, 0.2, -1, '94,224,255'], [-1, 0.4, 0.2, '190,110,255'], [0.2, -0.3, 1, '255,120,170'], [0.3, 1, 0.2, '80,140,255']]
+const nebulas = [[0.6, 0.2, -1, '138,180,255'], [-1, 0.4, 0.2, '190,110,255'], [0.2, -0.3, 1, '255,120,170'], [0.3, 1, 0.2, '80,140,255']]
   .map(([x, y, z, c]) => ({v: new THREE.Vector3(x, y, z).normalize().multiplyScalar(8000), c}));
 function drawEnv(){
   ex.fillStyle = '#03050b'; ex.fillRect(0, 0, W, H);
@@ -566,7 +600,7 @@ function setMode(m){
   toggleMenu(false);
 }
 /* air drawing: strokes live in 3D, hand size sets depth */
-const strokes = []; let stroke = null, penColor = '#5ee0ff';
+const strokes = []; let stroke = null, penColor = '#8ab4ff';
 let penLine = false;
 function onPanel(o, x, y){
   const d = rayDir(x, y), n = new THREE.Vector3(0, 0, 1).applyQuaternion(o.quaternion), den = n.dot(d);
@@ -653,11 +687,9 @@ function drawFx(dt){
 const menu = $('#menu');
 /* palm launcher: open palm -> app ring around your hand */
 const APPS = [
-  ['YouTube', '▶', '#ff2d2d', 'ytLib'], ['Browser', '🌐', '#3d7cff', 'webHere'], ['Spotify', '♫', '#1db954', 'spotify'],
-  ['Maps', '📍', '#34a853', 'maps'], ['Tastatur', '⌨', '#6c7385', 'kb'], ['Malen', '✎', '#ff4f9a', 'draw'],
-  ['Ballons', '🎈', '#ffb020', 'game'], ['3D', '🧊', '#14b8d6', 'obj'], ['Weltall', '✦', '#6b4cff', 'worldT'],
-  ['Wetter', '☀', '#f5a623', 'wxHere'], ['Instagram', '◎', '#d62976', 'ext', 'https://instagram.com'],
-  ['X', '𝕏', '#222', 'ext', 'https://x.com'], ['Aktien', '📈', '#0f9d58', 'stHere'], ['Netflix', 'N', '#e50914', 'ext', 'https://www.netflix.com'], ['Foto', '📸', '#ff7a1a', 'snap'], ['PS5', '🎮', '#2f5bd3', 'psHere'], ['Einstellungen', '⚙', '#555b6e', 'menu']
+  ['YouTube', '▶', '', 'ytLib'], ['Browser', '🌐', '', 'webHere'], ['Tastatur', '⌨', '', 'kb'], ['Malen', '✎', '', 'draw'],
+  ['Ballons', '🎈', '', 'game'], ['3D', '🧊', '', 'obj'], ['Weltall', '✦', '', 'worldT'],
+  ['Wetter', '☀', '', 'wxHere'], ['Foto', '📸', '', 'snap'], ['Einstellungen', '⚙', '', 'menu']
 ];
 const ringEl = $('#ring');
 ringEl.innerHTML = APPS.map(([n, ic, c, a, u], i) => {
@@ -694,7 +726,7 @@ const acts = {
   wBack: () => { if (webHist.length > 1){ webHist.pop(); openWeb(webHist[webHist.length - 1], false); } else toast('Nothing to go back to'); },
   wReload: () => { const f = q(web, '.wf'); if (f.src) f.src = f.src; },
   wClose: () => { web.element.hidden = true; },
-  ytHere: () => front(vid), webHere: () => { if (!webHist.length) openWeb('https://en.m.wikipedia.org/wiki/Main_Page'); front(web); },
+  ytHere: () => front(vid), webHere: () => { if (!webHist.length) openWeb('https://de.m.wikipedia.org/wiki/Wikipedia:Hauptseite'); front(web); },
   spotify: () => { spInit(); front(sp); toast('First time: press 👆 Touch, then tap Spotify\'s play button with your finger'); },
   spToggle: () => spCtl ? spCtl.togglePlay() : toast('Spotify is still loading'),
   spBack: () => spCtl && spCtl.seek(Math.max(0, spPos - 15)), spFwd: () => spCtl && spCtl.seek(spPos + 15),
@@ -882,7 +914,7 @@ function drawHand(P, size){
   hx.fillStyle = '#fff'; for (const p of P){ hx.beginPath(); hx.arc(p[0], p[1], 2.6, 0, 7); hx.fill(); }
   if (P.side && P.side !== '?'){
     const x = P[0][0], y = P[0][1] + 26;
-    hx.fillStyle = P.side === 'R' ? '#5ee0ff' : '#ff4f9a'; hx.beginPath(); hx.arc(x, y, 14, 0, 7); hx.fill();
+    hx.fillStyle = P.side === 'R' ? '#8ab4ff' : '#ff4f9a'; hx.beginPath(); hx.arc(x, y, 14, 0, 7); hx.fill();
     hx.fillStyle = '#001018'; hx.font = '700 15px -apple-system,system-ui,sans-serif'; hx.textAlign = 'center'; hx.textBaseline = 'middle'; hx.fillText(P.side, x, y + 1);
   }
 }
@@ -958,24 +990,24 @@ function handle(dt){
   // ray + cursor
   const hot = !!hoverEl || pinching || !!over;
   const g = hx.createLinearGradient(P[0][0], P[0][1], cur.x, cur.y);
-  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, hot ? 'rgba(94,224,255,.95)' : 'rgba(255,255,255,.8)');
+  g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, hot ? 'rgba(138,180,255,.95)' : 'rgba(255,255,255,.8)');
   if (!pointing){ hx.strokeStyle = g; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(...P[0]); hx.lineTo(cur.x, cur.y); hx.stroke(); }
   hx.beginPath(); hx.arc(cur.x, cur.y, pinching ? 9 : pointing ? 11 : 15, 0, 7);
-  hx.lineWidth = 3; hx.strokeStyle = mode === 'draw' ? penColor : hot ? '#5ee0ff' : '#fff'; hx.stroke();
-  if (pinching){ hx.fillStyle = mode === 'draw' ? penColor : '#5ee0ff'; hx.fill(); }
+  hx.lineWidth = 3; hx.strokeStyle = mode === 'draw' ? penColor : hot ? '#8ab4ff' : '#fff'; hx.stroke();
+  if (pinching){ hx.fillStyle = mode === 'draw' ? penColor : '#8ab4ff'; hx.fill(); }
   if (dwellT > .03){
     hx.beginPath(); hx.arc(cur.x, cur.y, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, dwellT / dwellNeed()));
-    hx.strokeStyle = '#5ee0ff'; hx.lineWidth = 5; hx.stroke();
+    hx.strokeStyle = '#8ab4ff'; hx.lineWidth = 5; hx.stroke();
   }
   if (palmT > .05 && !ringOn && palmPos){
     hx.beginPath(); hx.arc(palmPos[0], palmPos[1], size * .7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, palmT / .9));
-    hx.strokeStyle = '#5ee0ff'; hx.lineWidth = 6; hx.stroke();
+    hx.strokeStyle = '#8ab4ff'; hx.lineWidth = 6; hx.stroke();
   }
   return hands.map(h => h[8]);   // fingertips, for the pop game
 }
 
 /* ---------- remember layout (saved on this phone) ---------- */
-const LKEY = 'skv-layout-v1';
+const LKEY = 'skv-layout-v3';
 let keepDraw = false; try { keepDraw = localStorage.getItem('skv-keepdraw') === '1'; } catch {}
 const NAMED = {vid, info, clock, wx, web, kb, stocks, sp, ps, ytl};
 for (const o of panels) if (o !== vid) o.element.insertAdjacentHTML('beforeend', '<div class="pctl"><button data-act="pSmall" aria-label="Smaller">−</button><button data-act="pBig" aria-label="Bigger">+</button></div>');
@@ -1009,8 +1041,9 @@ function restoreLayout(){
   for (const d of L.objs || []){ const g = addObject(d.k); g.position.copy(abs(d.p)); g.scale.setScalar(d.s || .7); g.rotation.set(d.r[0], d.r[1], 0); }
   $('#bKeep').textContent = 'Zeichnungen behalten: ' + (keepDraw ? 'An' : 'Aus');
   if (keepDraw) for (const s of L.strokes || []){ if (s.on){ if (NAMED[s.on]) strokes.push({c: s.c, panel: NAMED[s.on], pts: s.pts.map(a => new THREE.Vector3().fromArray(a))}); } else strokes.push({c: s.c, pts: s.pts.map(abs)}); }
+  sp.element.hidden = ps.element.hidden = stocks.element.hidden = true;
   setWorld(L.world === 'space' ? 'space' : 'room');
-  toast('Willkommen zurück (v2). Pinche auf Play, dann 🔊 für Ton');
+  toast('Willkommen zurück. Pinche auf Play, dann 🔊 für Ton');
   return true;
 }
 
@@ -1060,7 +1093,7 @@ function snapshot(){
   gl.render(glScene, camera); x.drawImage($('#gl'), 0, 0, W, H);
   x.drawImage(fxc, 0, 0, W, H); x.drawImage(hc, 0, 0, W, H);
   x.fillStyle = 'rgba(0,0,0,.45)'; x.fillRect(W - 128, H - 40, 116, 28);
-  x.fillStyle = '#5ee0ff'; x.font = '700 15px -apple-system,system-ui,sans-serif'; x.textAlign = 'center'; x.fillText('SK Vision', W - 70, H - 25);
+  x.fillStyle = '#8ab4ff'; x.font = '700 15px -apple-system,system-ui,sans-serif'; x.textAlign = 'center'; x.fillText('SK Vision', W - 70, H - 25);
   const url = c.toDataURL('image/jpeg', .9);
   $('#shotImg').src = url; $('#shot').hidden = false; hideRing(); toggleMenu(false);
   $('#shareB').onclick = async () => {
