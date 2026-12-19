@@ -28,6 +28,9 @@ html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.45 -
 .scr{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .scr{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .scr iframe{width:100%;height:100%;border:0;display:block}
+.scr{background:#000 center/cover no-repeat}
+.panel{will-change:transform}
+.moving .yt{visibility:hidden}
 .scr canvas{width:100%;height:100%;display:block;background:#000}
 .grab{height:34px;display:flex;align-items:center;justify-content:center}
 .grab::after{content:"";width:150px;height:9px;border-radius:9px;background:rgba(255,255,255,.4)}
@@ -156,7 +159,7 @@ button.sel{border-color:rgba(138,180,255,.6);color:var(--acc)}
 
 <div id="hud">
   <div id="chip"><i id="dot"></i><span id="chipT">Startet…</span></div>
-  <div id="ver">v3</div>
+  <div id="ver">v4</div>
   <div class="tbar" id="drawBar" hidden>
     <button class="sw sel" data-act="col" data-c="#8ab4ff" style="background:#8ab4ff"></button>
     <button class="sw" data-act="col" data-c="#ff4f9a" style="background:#ff4f9a"></button>
@@ -180,7 +183,7 @@ button.sel{border-color:rgba(138,180,255,.6);color:var(--acc)}
     <h3>Browser</h3>
     <div class="row"><input id="wurl" placeholder="Webseite oder Suche" inputmode="url" autocomplete="off" autocapitalize="off"><button data-act="wOpenUrl">Öffnen</button></div>
     <h3>Fenster</h3>
-    <div class="row"><button data-act="recenter">Alles zu mir holen</button><button data-act="wx" id="bWx">Wetter ausblenden</button><button data-act="clearObj">3D-Objekte entfernen</button><button data-act="skel">Hände ausblenden</button><button data-act="resetLayout">Anordnung zurücksetzen</button><button data-act="beep">Tontest</button></div>
+    <div class="row"><button data-act="showAll">Alle Fenster zeigen</button><button data-act="recenter">Alles zu mir holen</button><button data-act="wx" id="bWx">Wetter ausblenden</button><button data-act="clearObj">3D-Objekte entfernen</button><button data-act="skel">Hände ausblenden</button><button data-act="resetLayout">Anordnung zurücksetzen</button><button data-act="beep">Tontest</button></div>
     <h3>Zeichnungen</h3>
     <div class="row"><button data-act="clearDraw">Zeichnungen löschen</button><button data-act="keepDraw" id="bKeep">Zeichnungen behalten: Aus</button></div>
     <div class="row"><button data-act="close">Menü schließen</button></div>
@@ -455,12 +458,13 @@ let ytState = -1, ytTime = 0, muted = true;
 const yt = () => q(vid, '.yt');
 function ytCmd(func, args = []){ yt().contentWindow && yt().contentWindow.postMessage(JSON.stringify({event: 'command', func, args}), '*'); }
 let ytId = '';
-function loadYT(id, list){
+function loadYT(id, list, auto){
   ytId = id || ''; const f = yt(); muted = true; ytState = -1; ytTime = 0;
+  q(vid, '.scr').style.backgroundImage = id ? `url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)` : 'none';
   if (id && !ytHist().some(x => x.id === id)) ytRemember(id, '');
   const origin = location.origin && location.origin !== 'null' ? '&origin=' + encodeURIComponent(location.origin) : '';
   f.onload = () => f.contentWindow.postMessage(JSON.stringify({event: 'listening', id: 1, channel: 'widget'}), '*');
-  f.src = `https://www.youtube.com/embed/${id || 'videoseries'}?${list ? 'list=' + encodeURIComponent(list) + '&' : ''}enablejsapi=1&playsinline=1&rel=0&mute=1${origin}`;
+  f.src = `https://www.youtube.com/embed/${id || 'videoseries'}?${list ? 'list=' + encodeURIComponent(list) + '&' : ''}enablejsapi=1&playsinline=1&rel=0&mute=1${auto ? '&autoplay=1' : ''}${origin}`;
   syncBtns();
 }
 /* YouTube search + history (v2) */
@@ -475,7 +479,7 @@ function ytShow(items, msg){
   q(ytl, '.ytres').innerHTML = items.map(v => `<button data-act="ytPick" data-id="${esc(v.id)}" data-t="${esc(v.t || '')}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt=""><span>${esc(v.t || 'Video')}</span></button>`).join('');
   q(ytl, '.ytmsg').textContent = msg || '';
 }
-function ytPlay(id, t, list){ if (id) ytRemember(id, t); loadYT(id, list); const keep = !ytl.element.hidden; front(vid); if (keep) front(ytl, 0, .8); toast('Video geladen. Tippe einmal aufs Video für Ton'); }
+function ytPlay(id, t, list){ if (id) ytRemember(id, t); loadYT(id, list, true); const keep = !ytl.element.hidden; front(vid); if (keep) front(ytl, 0, .8); toast('Video geladen. Tippe einmal aufs Video für Ton'); }
 async function ytFind(term){
   term = (term || '').trim(); if (!term) return toast('Gib erst einen Suchbegriff ein');
   const id = parseId(term), list = parseList(term);
@@ -494,6 +498,7 @@ async function ytFind(term){
 addEventListener('message', e => {
   if (!/youtube/.test(e.origin)) return;
   let d; try { d = JSON.parse(e.data); } catch { return; }
+  if (d && d.event === 'onError'){ const c = +d.info; toast(c === 101 || c === 150 || c === 153 ? 'Dieses Video darf nicht eingebettet werden. Bitte ein anderes wählen' : c === 100 ? 'Video nicht gefunden oder privat' : 'Video lässt sich gerade nicht abspielen (Fehler ' + c + ')'); return; }
   const i = d && d.info; if (!i || typeof i !== 'object') return;
   if ('playerState' in i) ytState = i.playerState;
   if ('currentTime' in i) ytTime = i.currentTime;
@@ -768,6 +773,8 @@ const acts = {
   obj: () => { addObject(); toggleMenu(false); },
   clearObj: () => { objects.forEach(o => glScene.remove(o)); objects.length = 0; },
   col: e => { penColor = e.dataset.c; document.querySelectorAll('.sw').forEach(b => b.classList.toggle('sel', b === e)); },
+  pClose: e => { const o = e.closest('.panel')._obj; o.element.hidden = true; if (o === vid) ytCmd('pauseVideo'); if (o === wx) $('#bWx').textContent = 'Wetter einblenden'; toast('Geschlossen. Wieder da: Menü → „Alle Fenster zeigen“'); },
+  showAll: () => { for (const o of [vid, info, clock, wx]) o.element.hidden = false; $('#bWx').textContent = 'Wetter ausblenden'; layout(); toggleMenu(false); toast('Alle Fenster sind wieder da'); },
   pBig: e => resizeP(e.closest('.panel')._obj, 0.85), pSmall: e => resizeP(e.closest('.panel')._obj, 1.18),
   keepDraw: e => { keepDraw = !keepDraw; try { localStorage.setItem('skv-keepdraw', keepDraw ? '1' : ''); } catch {} e.textContent = 'Zeichnungen behalten: ' + (keepDraw ? 'An' : 'Aus'); },
   penMode: e => { penLine = !penLine; e.textContent = penLine ? '／ Line' : '✎ Free'; toast(penLine ? 'Line: pinch at start, move, let go at end' : 'Free drawing'); },
@@ -804,12 +811,12 @@ function panelAt(x, y){
 }
 let drag = null;  // {kind:'panel'|'obj', o, ...}
 function startDrag(kind, o, x, y){
-  if (kind === 'panel'){ const c = scrOf(o.position); drag = {kind, o, ox: c[0] - x, oy: c[1] - y, span0: 0}; o.element.classList.add('held'); }
+  if (kind === 'panel'){ const c = scrOf(o.position); drag = {kind, o, ox: c[0] - x, oy: c[1] - y, span0: 0}; o.element.classList.add('held', 'moving'); }
   else { drag = {kind, o, x0: x, y0: y, ry: o.rotation.y, rx: o.rotation.x, span0: 0}; o.userData.spin = false; }
 }
 function endDrag(){
   if (!drag) return;
-  if (drag.kind === 'panel') drag.o.element.classList.remove('held'); else setTimeout(((o) => () => o.userData.spin = true)(drag.o), 2500);
+  if (drag.kind === 'panel') drag.o.element.classList.remove('held', 'moving'); else setTimeout(((o) => () => o.userData.spin = true)(drag.o), 2500);
   drag = null;
 }
 function dragTo(x, y){
@@ -1010,7 +1017,7 @@ function handle(dt){
 const LKEY = 'skv-layout-v3';
 let keepDraw = false; try { keepDraw = localStorage.getItem('skv-keepdraw') === '1'; } catch {}
 const NAMED = {vid, info, clock, wx, web, kb, stocks, sp, ps, ytl};
-for (const o of panels) if (o !== vid) o.element.insertAdjacentHTML('beforeend', '<div class="pctl"><button data-act="pSmall" aria-label="Smaller">−</button><button data-act="pBig" aria-label="Bigger">+</button></div>');
+for (const o of panels) o.element.insertAdjacentHTML('beforeend', o === vid ? '<div class="pctl"><button data-act="pClose" aria-label="Schließen">✕</button></div>' : '<div class="pctl"><button data-act="pSmall" aria-label="Kleiner">−</button><button data-act="pBig" aria-label="Größer">+</button><button data-act="pClose" aria-label="Schließen">✕</button></div>');
 let homeYaw = 0;
 const yawOf = v => Math.atan2(-v.x, -v.z);
 const rel = v => v.clone().applyAxisAngle(UP, -homeYaw).toArray().map(n => Math.round(n));
